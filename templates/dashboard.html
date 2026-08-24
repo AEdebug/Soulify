@@ -110,10 +110,11 @@
 
         .tool-card {
             width: 100%;
-            background: white;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 18px;
             padding: 2.5rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
             transition: all 0.3s ease;
             cursor: pointer;
             min-height: 250px;
@@ -143,7 +144,7 @@
 
         .tool-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
         .tool-icon {
@@ -190,10 +191,11 @@
 
         /* Daily Checklist Styles */
         .daily-checklist {
-            background: white;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 18px;
             padding: 2rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
             height: fit-content;
             grid-column: 1;
             align-self: start;
@@ -235,7 +237,7 @@
 
         .progress-container {
             width: 100%;
-            background-color: #f0f0f0;
+            background-color: rgba(255, 255, 255, 0.08);
             border-radius: 10px;
             margin-bottom: 2rem;
             height: 10px;
@@ -258,7 +260,7 @@
             display: flex;
             align-items: center;
             padding: 1.2rem;
-            background: #f8f9fa;
+            background: var(--background);
             border-radius: 10px;
             transition: all 0.3s ease;
             border-left: 3px solid transparent;
@@ -266,12 +268,12 @@
 
         .checklist-item:hover {
             transform: translateX(5px);
-            background: #f0f4f1;
+            background: rgba(76, 175, 80, 0.1);
             border-left: 3px solid var(--primary-color);
         }
 
         .checklist-item.completed {
-            background: #e8f5e9;
+            background: rgba(76, 175, 80, 0.15);
             border-left: 3px solid var(--success-color);
         }
 
@@ -340,7 +342,8 @@
         }
 
         .journal-content {
-            background: white;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             padding: 2.5rem;
             border-radius: 18px;
             width: 90%;
@@ -366,7 +369,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.8rem;
-            border-bottom: 2px solid var(--background-light);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 1.2rem;
         }
 
@@ -400,7 +403,7 @@
             padding: 0.8rem 1rem;
             font-size: 1.5rem;
             border: none;
-            border-bottom: 2px solid var(--background-light);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
             margin-bottom: 1.5rem;
             font-family: 'Poppins', sans-serif;
             transition: all 0.3s ease;
@@ -415,7 +418,7 @@
             width: 100%;
             min-height: 300px;
             padding: 1.2rem;
-            border: 2px solid var(--background-light);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             font-family: 'Poppins', sans-serif;
             resize: vertical;
@@ -447,7 +450,7 @@
         .mood-option {
             padding: 0.6rem 1.2rem;
             border-radius: 20px;
-            border: 2px solid var(--background-light);
+            border: 2px solid rgba(255, 255, 255, 0.15);
             cursor: pointer;
             transition: all 0.3s ease;
             font-weight: 500;
@@ -469,7 +472,7 @@
             flex-wrap: wrap;
             gap: 0.5rem;
             padding: 0.5rem;
-            border: 2px solid var(--background-light);
+            border: 2px solid rgba(255, 255, 255, 0.15);
             border-radius: 10px;
             margin-bottom: 1rem;
         }
@@ -504,21 +507,21 @@
         }
 
         .journal-entry {
-            background: var(--background-light);
+            background: var(--background);
             padding: 1.5rem;
             border-radius: 12px;
             margin-bottom: 1.2rem;
             cursor: pointer;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
         .journal-entry:hover {
             transform: translateX(5px);
-            background: #e8f5e9;
+            background: rgba(76, 175, 80, 0.12);
             border-left: 4px solid var(--primary-color);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
         .entry-header {
@@ -558,7 +561,7 @@
             align-items: center;
             margin-top: 0.8rem;
             padding-top: 0.8rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .entry-mood {
@@ -574,12 +577,12 @@
         }
 
         .entry-tag {
-            background: white;
+            background: var(--surface);
             padding: 0.3rem 0.8rem;
             border-radius: 15px;
             font-size: 0.85rem;
             color: var(--text-secondary);
-            border: 1px solid rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.3s ease;
         }
 
@@ -615,13 +618,14 @@
         }
 
         .btn-secondary {
-            background: var(--background-light);
+            background: var(--background);
             color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
-        
+
         .btn-secondary:hover {
             background: var(--background-dark);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
 
         .btn-danger {
@@ -645,12 +649,12 @@
             width: 100%;
             padding: 1rem 1.2rem;
             padding-left: 3rem;
-            border: 2px solid var(--background-light);
+            border: 2px solid rgba(255, 255, 255, 0.15);
             border-radius: 30px;
             font-family: 'Poppins', sans-serif;
             font-size: 1.1rem;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
         .journal-search input:focus {
@@ -674,7 +678,7 @@
             padding: 3rem 2rem;
             color: var(--text-secondary);
             font-style: italic;
-            background: var(--background-light);
+            background: var(--background);
             border-radius: 12px;
             margin-top: 2rem;
             font-size: 1.2rem;
@@ -891,7 +895,11 @@
                 const response = await fetch('/user');
                 const data = await response.json();
                 if (response.ok) {
-                    document.getElementById('username-display').textContent = data.username;
+                    document.getElementById('username-display').textContent = data.is_guest ? 'Guest' : data.username;
+                    if (data.is_guest) {
+                        const welcome = document.querySelector('.welcome-section p');
+                        if (welcome) welcome.textContent = "You're browsing as a guest — sign up to save your progress.";
+                    }
                 }
             } catch (error) {
                 console.error('Error fetching username:', error);

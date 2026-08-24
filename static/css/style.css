@@ -6,9 +6,13 @@
     --accent-color: #03DAC6;
     --background: #1E1E1E;
     --background-light: #2D2D2D;
+    --background-dark: #181818;
+    --background-secondary: #252525;
     --surface: #2D2D2D;
     --text-primary: #FFFFFF;
-    --text-secondary: #BB86FC;
+    --text-secondary: #A8B5A8;
+    --error-color: #EF5350;
+    --success-color: #66BB6A;
 }
 
 * {
@@ -391,6 +395,91 @@ select:focus {
 
 .auth-form a:hover {
     text-decoration: underline;
+}
+
+/* Auth Card (login/signup) */
+.auth-card {
+    background: var(--surface);
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    width: 100%;
+    max-width: 420px;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: var(--background-light);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-field::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-secondary);
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-divider::before {
+    margin-right: 0.75em;
+}
+
+.auth-divider::after {
+    margin-left: 0.75em;
+}
+
+.btn-guest {
+    width: 100%;
+    padding: 0.85rem;
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-guest:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    background: rgba(76, 175, 80, 0.08);
+}
+
+.btn-guest:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* Back Button */

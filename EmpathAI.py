@@ -91,9 +91,23 @@ def login():
     
     return render_template('login.html')
 
+@app.route('/guest', methods=['POST'])
+def guest_login():
+    guest_username = f"guest_{uuid.uuid4().hex[:12]}"
+    guest_password_hash = generate_password_hash(uuid.uuid4().hex)
+
+    user = User(username=guest_username, password_hash=guest_password_hash)
+    db.session.add(user)
+    db.session.commit()
+
+    session['user_id'] = user.id
+    session['is_guest'] = True
+    return jsonify({'message': 'Guest login successful', 'redirect': '/dashboard'})
+
 @app.route('/logout')
 def logout():
     session.pop('user_id', None)
+    session.pop('is_guest', None)
     return redirect(url_for('index'))
 
 @app.route('/conversations', methods=['GET'])
@@ -163,8 +177,8 @@ def before_request():
     if 'conversation_history' not in session:
         session['conversation_history'] = []
     
-    # Protect all routes except login, signup, and static files
-    if request.endpoint and request.endpoint not in ['login', 'signup', 'static'] and \
+    # Protect all routes except login, signup, guest login, and static files
+    if request.endpoint and request.endpoint not in ['login', 'signup', 'guest_login', 'static'] and \
        not isinstance(session.get('user_id'), int):
         if request.is_json:
             return jsonify({'error': 'Please login first'}), 401
@@ -366,7 +380,7 @@ def get_user():
     if 'user_id' not in session:
         return jsonify({'error': 'Not authenticated'}), 401
     user = User.query.get(session['user_id'])
-    return jsonify({'username': user.username})
+    return jsonify({'username': user.username, 'is_guest': bool(session.get('is_guest'))})
 
 @app.route('/journal/entries', methods=['GET'])
 def get_journal_entries():
