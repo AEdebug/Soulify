@@ -2,7 +2,8 @@
 
 Soulify is an AI-powered mental wellness platform that provides empathetic conversation, mood tracking, journaling, and interactive activities to support mental health.
 
-Live demo: https://soulify-fw5y.onrender.com
+**Live demo:** [soulify-fw5y.onrender.com](https://soulify-fw5y.onrender.com)
+
 ## Features
 
 - **AI Empathetic Conversation**: Chat with an AI assistant trained to provide supportive and empathetic responses
@@ -75,13 +76,7 @@ Live demo: https://soulify-fw5y.onrender.com
 
 ## Deployment
 
-The live demo runs on a free [PythonAnywhere](https://www.pythonanywhere.com) account. To deploy or update it, create a web app (Web tab, then Manual configuration, then Python 3.11), open a Bash console and run:
-
-```
-curl -fsSL https://raw.githubusercontent.com/AEdebug/Soulify/main/deploy/pythonanywhere_setup.sh | bash
-```
-
-The script clones the repo, installs requirements, asks for your Gemini API key (stored only in `.env` on the server) and reloads the site. Re-run it any time to pull the latest code.
+The live demo runs on [Render](https://render.com)'s free plan and redeploys automatically on every push to `main`. Set `GEMINI_API_KEY` and `FLASK_SECRET_KEY` under the service's Environment settings. A scheduled GitHub Action (`.github/workflows/keep-awake.yml`) pings the site every 14 minutes so visitors don't hit a cold start.
 
 ## Contributing
 
