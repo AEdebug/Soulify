@@ -64,9 +64,12 @@ class JournalEntry(db.Model):
 # AI provider. Google Gemini (free tier) is used when GEMINI_API_KEY is set,
 # via its OpenAI-compatible endpoint, so the same OpenAI client works for both.
 # Otherwise falls back to OpenAI with OPENAI_API_KEY.
-if os.getenv("GEMINI_API_KEY"):
+# (SOULIFY_KEY is accepted as an alias for the Gemini key; the live Vercel
+# deployment stores it under that name.)
+gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("SOULIFY_KEY")
+if gemini_key:
     client = OpenAI(
-        api_key=os.getenv("GEMINI_API_KEY"),
+        api_key=gemini_key,
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
     )
     AI_MODEL = os.getenv("AI_MODEL", "gemini-flash-latest")
