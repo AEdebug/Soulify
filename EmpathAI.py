@@ -66,16 +66,16 @@ class JournalEntry(db.Model):
 # Otherwise falls back to OpenAI with OPENAI_API_KEY.
 # (SOULIFY_KEY is accepted as an alias for the Gemini key; the live Vercel
 # deployment stores it under that name.)
-gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("SOULIFY_KEY")
+gemini_key = (os.getenv("GEMINI_API_KEY") or os.getenv("SOULIFY_KEY") or "").strip()
 if gemini_key:
     client = OpenAI(
         api_key=gemini_key,
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
     )
-    AI_MODEL = os.getenv("AI_MODEL", "gemini-flash-latest")
+    AI_MODEL = (os.getenv("AI_MODEL") or "gemini-flash-latest").strip()
 else:
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-    AI_MODEL = os.getenv("AI_MODEL", "gpt-4o")
+    AI_MODEL = (os.getenv("AI_MODEL") or "gpt-4o").strip()
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
 
