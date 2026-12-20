@@ -17,7 +17,7 @@ Live demo: https://soulify-fw5y.onrender.com
 
 - Python 3.8+
 - Flask
-- OpenAI API key
+- A free Google Gemini API key (https://aistudio.google.com/apikey), or an OpenAI key
 
 ### Installation
 
@@ -34,7 +34,7 @@ Live demo: https://soulify-fw5y.onrender.com
 
 3. Create a `.env` file in the root directory with the following variables:
    ```
-   OPENAI_API_KEY=your_openai_api_key
+   GEMINI_API_KEY=your_gemini_api_key
    FLASK_SECRET_KEY=your_random_secret_key
    ```
 
@@ -65,11 +65,23 @@ Live demo: https://soulify-fw5y.onrender.com
 
 | Variable | Description |
 |----------|-------------|
-| `OPENAI_API_KEY` | Your OpenAI API key |
+| `GEMINI_API_KEY` | Google Gemini API key (free tier; preferred) |
+| `OPENAI_API_KEY` | OpenAI API key (used only if no Gemini key is set) |
+| `AI_MODEL` | Optional model override (default `gemini-flash-latest`, or `gpt-4o` with OpenAI) |
 | `FLASK_SECRET_KEY` | Secret key for Flask sessions |
 | `PRODUCTION` | Set to 'true' for production mode |
 | `PORT` | Port to run the application on (default: 5000) |
 | `SERVER_NAME` | Server hostname (production mode) |
+
+## Deployment
+
+The live demo runs on a free [PythonAnywhere](https://www.pythonanywhere.com) account. To deploy or update it, create a web app (Web tab, then Manual configuration, then Python 3.11), open a Bash console and run:
+
+```
+curl -fsSL https://raw.githubusercontent.com/AEdebug/Soulify/main/deploy/pythonanywhere_setup.sh | bash
+```
+
+The script clones the repo, installs requirements, asks for your Gemini API key (stored only in `.env` on the server) and reloads the site. Re-run it any time to pull the latest code.
 
 ## Contributing
 
@@ -85,5 +97,5 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Acknowledgments
 
-- OpenAI for providing the GPT models
+- Google Gemini (and optionally OpenAI) for the language models
 - Flask and SQLAlchemy for the web framework 

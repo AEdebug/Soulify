@@ -8,8 +8,9 @@ from openai import OpenAI
 import uuid
 from datetime import datetime
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from the .env next to this file (works no matter
+# which directory the server is started from, e.g. on PythonAnywhere)
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
 # Initialize Flask and SQLAlchemy
 app = Flask(__name__, static_folder='static', static_url_path='/static')
@@ -48,10 +49,18 @@ class JournalEntry(db.Model):
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-# Configure OpenAI with environment variable (more secure)
-client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY")
-)
+# AI provider. Google Gemini (free tier) is used when GEMINI_API_KEY is set,
+# via its OpenAI-compatible endpoint, so the same OpenAI client works for both.
+# Otherwise falls back to OpenAI with OPENAI_API_KEY.
+if os.getenv("GEMINI_API_KEY"):
+    client = OpenAI(
+        api_key=os.getenv("GEMINI_API_KEY"),
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+    )
+    AI_MODEL = os.getenv("AI_MODEL", "gemini-flash-latest")
+else:
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    AI_MODEL = os.getenv("AI_MODEL", "gpt-4o")
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
 
@@ -223,14 +232,14 @@ def balloon_game():
 def generate_topic(message):
     try:
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=AI_MODEL,
             messages=[
                 {"role": "system", "content": "You are a topic generator. Generate a brief, empathetic topic (4-6 words) for a mental health conversation based on the user's first message. The topic should be specific to their situation but respectful and supportive. Respond with ONLY the topic, no other text."},
                 {"role": "user", "content": message}
             ],
-            max_tokens=20
         )
-        return response.choices[0].message.content.strip()
+        topic = (response.choices[0].message.content or "").strip().strip('"')
+        return topic[:200] or "General Discussion"
     except Exception as e:
         print(f"Error generating topic: {str(e)}")
         return "General Discussion"
@@ -246,7 +255,7 @@ def should_update_topic(conversation, new_message):
             return True
         
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=AI_MODEL,
             messages=[
                 {"role": "system", "content": """You are a topic change detector. Your task is to detect ANY significant change in the conversation's emotional tone or subject matter. Be especially sensitive to mentions of mental health issues, personal struggles, or emotional states. Respond with 'YES' if there's ANY meaningful change in the topic or emotional content, 'NO' otherwise. Examples of when to respond YES:
                 - User mentions a specific problem or struggle
@@ -255,9 +264,8 @@ def should_update_topic(conversation, new_message):
                 - User moves from general greetings to specific issues"""},
                 {"role": "user", "content": f"Current topic: {conversation.topic}\nConversation context: {' | '.join(recent_messages)}\nDoes this conversation need a new topic?"}
             ],
-            max_tokens=10
         )
-        return response.choices[0].message.content.strip().upper() == 'YES'
+        return (response.choices[0].message.content or '').strip().upper().startswith('YES')
     except Exception as e:
         print(f"Error checking topic change: {str(e)}")
         return False
@@ -310,7 +318,7 @@ def chat():
     try:
         # Get response from OpenAI using new API format
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=AI_MODEL,
             messages=[
                 {"role": "system", "content": """You are a supportive AI health assistant. Respond with empathy and provide helpful mental health advice when appropriate. Always prioritize user safety. Follow these guidelines for all responses:
     1. Use clear paragraph breaks for readability
