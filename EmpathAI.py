@@ -14,7 +14,19 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
 # Initialize Flask and SQLAlchemy
 app = Flask(__name__, static_folder='static', static_url_path='/static')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///empathai.db'
+# Database: hosted Postgres when DATABASE_URL is set (e.g. Neon on Vercel),
+# otherwise a local SQLite file. Serverless hosts have a read-only filesystem
+# apart from /tmp, so SQLite goes there as a last-resort fallback.
+database_url = os.getenv('DATABASE_URL')
+if database_url:
+    if database_url.startswith('postgres://'):
+        database_url = database_url.replace('postgres://', 'postgresql://', 1)
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_pre_ping': True, 'pool_recycle': 280}
+elif os.getenv('VERCEL'):
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/empathai.db'
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///empathai.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
@@ -22,7 +34,7 @@ db = SQLAlchemy(app)
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
-    password_hash = db.Column(db.String(120), nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
     conversations = db.relationship('Conversation', backref='user', lazy=True)
 
 class Conversation(db.Model):
@@ -69,7 +81,12 @@ def signup():
     if request.method == 'POST':
         username = request.json.get('username')
         password = request.json.get('password')
-        
+
+        if not username or not password:
+            return jsonify({'error': 'Username and password are required'}), 400
+        if len(username) > 80:
+            return jsonify({'error': 'Username must be 80 characters or fewer'}), 400
+
         if User.query.filter_by(username=username).first():
             return jsonify({'error': 'Username already exists'}), 400
         
@@ -416,10 +433,10 @@ def create_journal_entry():
     data = request.json
     entry = JournalEntry(
         user_id=session['user_id'],
-        title=data.get('title', 'Untitled'),
+        title=(data.get('title') or 'Untitled')[:200],
         content=data.get('content', ''),
-        mood=data.get('mood'),
-        tags=','.join(data.get('tags', []))
+        mood=str(data['mood'])[:50] if data.get('mood') else None,
+        tags=','.join(data.get('tags', []))[:500]
     )
     db.session.add(entry)
     db.session.commit()
@@ -439,10 +456,10 @@ def update_journal_entry(entry_id):
         return jsonify({'error': 'Unauthorized'}), 403
     
     data = request.json
-    entry.title = data.get('title', entry.title)
+    entry.title = (data.get('title') or entry.title)[:200]
     entry.content = data.get('content', entry.content)
-    entry.mood = data.get('mood', entry.mood)
-    entry.tags = ','.join(data.get('tags', entry.tags.split(',') if entry.tags else []))
+    entry.mood = str(data['mood'])[:50] if data.get('mood') else entry.mood
+    entry.tags = ','.join(data.get('tags', entry.tags.split(',') if entry.tags else []))[:500]
     
     db.session.commit()
     return jsonify({'message': 'Entry updated successfully'})

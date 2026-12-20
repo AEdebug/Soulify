@@ -68,6 +68,7 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 |----------|-------------|
 | `GEMINI_API_KEY` | Google Gemini API key (free tier; preferred) |
 | `OPENAI_API_KEY` | OpenAI API key (used only if no Gemini key is set) |
+| `DATABASE_URL` | Postgres connection string (set automatically by the Vercel + Neon integration). Falls back to local SQLite if unset |
 | `AI_MODEL` | Optional model override (default `gemini-flash-latest`, or `gpt-4o` with OpenAI) |
 | `FLASK_SECRET_KEY` | Secret key for Flask sessions |
 | `PRODUCTION` | Set to 'true' for production mode |
@@ -76,7 +77,7 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 
 ## Deployment
 
-The live demo runs on [Render](https://render.com)'s free plan and redeploys automatically on every push to `main`. Set `GEMINI_API_KEY` and `FLASK_SECRET_KEY` under the service's Environment settings. A scheduled GitHub Action (`.github/workflows/keep-awake.yml`) pings the site every 14 minutes so visitors don't hit a cold start.
+The live demo runs on [Vercel](https://vercel.com)'s free Hobby plan with a free [Neon](https://neon.com) Postgres database, and redeploys automatically on every push to `main`. In the Vercel project, set `GEMINI_API_KEY` and `FLASK_SECRET_KEY` under Settings → Environment Variables, and connect a Neon database under Storage (this adds `DATABASE_URL`). Vercel loads the app through `app.py`.
 
 ## Contributing
 
