@@ -2,7 +2,7 @@
 
 Soulify is an AI-powered mental wellness platform that provides empathetic conversation, mood tracking, journaling, and interactive activities to support mental health.
 
-**Live demo:** [soulify-fw5y.onrender.com](https://soulify-fw5y.onrender.com)
+**Live demo:** [soulify-three.vercel.app](https://soulify-three.vercel.app)
 
 ## Features
 
