@@ -5,6 +5,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
+import re
 import uuid
 from datetime import datetime
 
@@ -72,10 +73,10 @@ if gemini_key:
         api_key=gemini_key,
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
     )
-    AI_MODEL = (os.getenv("AI_MODEL") or "gemini-flash-latest").strip()
+    AI_MODEL = re.sub(r"[^A-Za-z0-9._/-]", "", os.getenv("AI_MODEL") or "") or "gemini-flash-latest"
 else:
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-    AI_MODEL = (os.getenv("AI_MODEL") or "gpt-4o").strip()
+    AI_MODEL = re.sub(r"[^A-Za-z0-9._/-]", "", os.getenv("AI_MODEL") or "") or "gpt-4o"
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
 
